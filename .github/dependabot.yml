@@ -4,7 +4,14 @@ updates:
   - package-ecosystem: "npm"
     directory: "/"
     schedule:
-      interval: "daily"
+      interval: "weekly"
+      day: "monday"
+    # One weekly PR for minor and patch updates; majors still get their own PR.
+    groups:
+      npm-minor-patch:
+        update-types:
+          - "minor"
+          - "patch"
     open-pull-requests-limit: 5
     commit-message:
       prefix: "chore"
